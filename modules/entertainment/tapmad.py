@@ -31,6 +31,9 @@ async def tapmad(phone, client, out):
         if data["Response"]['message'] == "OTP Code send Successfuly.":
             out.append({"name": name,"domain":domain,"frequent_rate_limit":frequent_rate_limit, "rateLimit": False,"sent": True, "error": False})
             return None
+        if data["Response"]['status'] == "Threshold":
+            out.append({"name": name,"domain":domain,"frequent_rate_limit":frequent_rate_limit, "rateLimit": True,"sent": False, "error": False})
+            return None
     except Exception:
         out.append({"name": name,"domain":domain,"frequent_rate_limit":frequent_rate_limit,  "rateLimit": False, "sent": False, "error": True})
         return None
